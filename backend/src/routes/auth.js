@@ -1,3 +1,4 @@
+
 const express = require('express');
 const { body } = require('express-validator');
 
@@ -73,8 +74,47 @@ const loginRules = [
     .withMessage('Password is required'),
 ];
 
+const forgotPasswordRules = [
+  body('email')
+    .trim()
+    .isEmail()
+    .withMessage('Valid email is required')
+    .normalizeEmail(),
+];
+
+const resetPasswordRules = [
+  body('token')
+    .trim()
+    .notEmpty()
+    .withMessage('Reset token is required'),
+
+  body('password')
+    .isLength({ min: 8 })
+    .withMessage('Password must be at least 8 characters long')
+    .matches(/[A-Z]/)
+    .withMessage('Password must contain at least one uppercase letter')
+    .matches(/[0-9]/)
+    .withMessage('Password must contain at least one number'),
+];
+
 router.post('/signup', signupRules, validate, ctrl.signup);
+
 router.post('/login', loginRules, validate, ctrl.login);
+
+router.post(
+  '/forgot-password',
+  forgotPasswordRules,
+  validate,
+  ctrl.forgotPassword
+);
+
+router.post(
+  '/reset-password',
+  resetPasswordRules,
+  validate,
+  ctrl.resetPassword
+);
+
 router.get('/me', protect, ctrl.me);
 
 module.exports = router;

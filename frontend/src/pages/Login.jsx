@@ -192,6 +192,16 @@ export default function Login() {
               />
             </div>
 
+            
+<div className="flex justify-end">
+  <Link
+    to="/forgot-password"
+    className="text-sm font-semibold text-brand-600 transition hover:text-brand-700"
+  >
+    Forgot password?
+  </Link>
+</div>
+
             <div>
               <label htmlFor="password" className="label">
                 Password

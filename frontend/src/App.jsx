@@ -1,3 +1,4 @@
+
 import { Navigate, Route, Routes } from 'react-router-dom';
 
 import Layout from './components/Layout';
@@ -5,6 +6,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 
 import Login from './pages/Login';
 import Signup from './pages/Signup';
+import ForgotPassword from './pages/ForgotPassword';
 import NotFound from './pages/NotFound';
 
 import StudentDashboard from './pages/student/StudentDashboard';
@@ -19,6 +21,8 @@ import Applicants from './pages/company/Applicants';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminCompanies from './pages/admin/AdminCompanies';
 
+import ResetPassword from './pages/ResetPassword';
+
 export default function App() {
   return (
     <Routes>
@@ -26,6 +30,8 @@ export default function App() {
 
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
 
       <Route element={<ProtectedRoute roles={['student']} />}>
         <Route element={<Layout />}>
@@ -59,5 +65,6 @@ export default function App() {
 
       <Route path="*" element={<NotFound />} />
     </Routes>
+    
   );
 }
